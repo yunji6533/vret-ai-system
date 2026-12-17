@@ -15,7 +15,8 @@ from src.vret.domain.survey import reconcile_post_reactions
 
 class VoiceTests(unittest.TestCase):
     def test_acknowledgements_with_fillers(self):
-        for text in ("네", "음 네", "어 네", "어, 네.", "지금은 네", "음 네요"):
+        for text in ("네", "음 네", "어 네", "어, 네.", "지금은 네", "음 네요",
+                     "네, 네", "응 네", "아 네", "네 네"):
             with self.subTest(text=text):
                 self.assertIsNone(parse_simple_sud(text))
                 self.assertFalse(_has_explicit_sud(text))
@@ -26,6 +27,7 @@ class VoiceTests(unittest.TestCase):
                 self.assertEqual(parse_simple_sud(text), 4)
                 self.assertTrue(_has_explicit_sud(text))
         self.assertEqual(parse_self_corrected_sud("3점 아니 네 점"), 4)
+        self.assertTrue(_has_explicit_sud("아 네 점이요"))
 
     def test_spoken_score_and_acknowledgement(self):
         self.assertIsNone(parse_simple_sud("네"))
