@@ -68,6 +68,20 @@ class ProgressionTests(unittest.TestCase):
         self.assertFalse(progression_eligible(3.6, 50))
         self.assertEqual(composite_increase_pct(4, 3), 0)
 
+    def test_same_spoken_reply_with_different_pre_survey_scores(self):
+        # 같은 사후 발화라도 사전 점수가 다르면 상승률이 달라진다.
+        reply = parse_self_corrected_sud("3점 아니 네 점")
+        after = progression_raw_score(reply, 2)
+        self.assertEqual(after, 3.428)
+        for pre, expected_pct, expected_action in [(4, 26.3, "advance"), (3, 54.8, "retry")]:
+            with self.subTest(pre=pre):
+                before = progression_raw_score(pre, 1)
+                change = composite_increase_pct(before, after)
+                self.assertAlmostEqual(change, expected_pct, places=1)
+                eligible = progression_eligible(after, change)
+                self.assertEqual(progression_action(eligible, True), expected_action)
+        self.assertIsNone(progression_raw_score(parse_simple_sud("네"), 2))
+
     def test_unmeasurable_does_not_advance(self):
         self.assertEqual(progression_action(True, False), "retry")
         self.assertIsNone(progression_eligible(float("nan"), 1))
