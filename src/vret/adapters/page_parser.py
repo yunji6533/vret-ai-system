@@ -25,7 +25,7 @@ _SIMPLE_SUD = re.compile(
     r"(?:(?:지금은|현재는|저는|(?:제\s*)?점수는|불편함은)\s*)?"
     r"(?:(?:10|십|열)\s*점\s*만점에\s*)?"
     rf"(?:한\s+)?(?P<value>10|[1-9]|{_SUD_TOKEN})\s*"
-    r"(?:점|쩜)?\s*(?:정도|정두|쯤)?\s*"
+    r"(?P<unit>점|쩜)?\s*(?:정도|정두|쯤)?\s*"
     r"(?:이요|이여|요|여|입니다|이에요|예요|이었어요|였어요|이었는데요|였는데요|인데요|"
     r"같아요|(?:인|일)\s*(?:것|거)\s*같아요|"
     r"될\s*것\s*같아요|되는\s*것\s*같아요)?[.!~…?]*\s*$"
@@ -64,6 +64,9 @@ def parse_simple_sud(text: str) -> int | None:
     if not match:
         return None
     value = match.group("value")
+    # '어, 네'처럼 앞말이 붙은 맞장구도 점수 단위가 없으면 확정하지 않는다.
+    if value == "네" and match.group("unit") is None:
+        return None
     return int(value) if value.isascii() and value.isdigit() else _SPOKEN_SUD[value]
 
 
@@ -121,4 +124,7 @@ def parse_self_corrected_sud(text: str) -> int | None:
 def _has_explicit_sud(text: str) -> bool:
     if _SUD_ACKNOWLEDGEMENT.fullmatch(text):
         return False
+    simple = _SIMPLE_SUD.fullmatch(text)
+    if simple:
+        return parse_simple_sud(text) is not None
     return bool(re.search(r"(?<!\d)(?:10|[1-9])(?!\d)", text) or _EXPLICIT_SUD.search(text))

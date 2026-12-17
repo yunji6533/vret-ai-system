@@ -2,7 +2,7 @@ import struct
 import unittest
 
 from src.vret.adapters.page_parser import (
-    parse_simple_sud, parse_decimal_sud, parse_self_corrected_sud,
+    _has_explicit_sud, parse_simple_sud, parse_decimal_sud, parse_self_corrected_sud,
 )
 from src.vret.adapters.stt_correction import format_spoken_scores
 from src.vret.api.voice import _grounded_preview_correction, _has_voice_energy, _present_preview
@@ -14,6 +14,19 @@ from src.vret.domain.survey import reconcile_post_reactions
 
 
 class VoiceTests(unittest.TestCase):
+    def test_acknowledgements_with_fillers(self):
+        for text in ("네", "음 네", "어 네", "어, 네.", "지금은 네", "음 네요"):
+            with self.subTest(text=text):
+                self.assertIsNone(parse_simple_sud(text))
+                self.assertFalse(_has_explicit_sud(text))
+
+    def test_explicit_four_is_still_a_score(self):
+        for text in ("네 점", "어, 네 쩜", "네 점이요", "4", "넷", "사 점"):
+            with self.subTest(text=text):
+                self.assertEqual(parse_simple_sud(text), 4)
+                self.assertTrue(_has_explicit_sud(text))
+        self.assertEqual(parse_self_corrected_sud("3점 아니 네 점"), 4)
+
     def test_spoken_score_and_acknowledgement(self):
         self.assertIsNone(parse_simple_sud("네"))
         self.assertEqual(parse_simple_sud("칠 점"), 7)
