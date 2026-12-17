@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 348" role="img" aria-labelledby="title desc">
+<title id="title">같은 발음, 다른 설문 결과</title>
+<desc id="desc">네는 미확정이고 네 점은 숫자 4가 된다.</desc>
+<style>
+text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-size:18px;fill:#102f47}
+.h{font-weight:700;font-size:21px}.s{font-size:16px;fill:#476477}.b{font-size:18px;font-weight:700}.t{font-weight:700;fill:#006f60}.inv{font-weight:700;fill:#fff}.dim{fill:#98512b;font-weight:700}
+</style>
+<rect width="960" height="348" fill="#fff" rx="13"/>
+<g transform="translate(24,0)">
+<text x="0" y="39" class="h">01　맞장구</text>
+<rect y="60" width="446" height="174" fill="#edf4f6" rx="13"/>
+<path d="M83 96H47Q28 96 28 114V143L17 155H83Q97 155 97 141V110Q97 96 83 96Z" fill="#fff" stroke="#9dbac5"/>
+<text x="62" y="133" text-anchor="middle" class="b">네</text>
+<path d="M116 126H166M157 118L166 126L157 134" stroke="#658195" fill="none" stroke-width="3"/>
+<rect x="184" y="96" width="231" height="59" rx="9" fill="#f9e8d7"/>
+<text x="299" y="133" class="dim" text-anchor="middle">None · 미확정</text>
+<text x="222" y="200" class="s" text-anchor="middle">동의 표현만으로 점수를 정하지 않음</text>
+<text x="0" y="269" class="b">응답 대기 · 점수 없음</text>
+</g>
+<g transform="translate(490,0)">
+<text x="0" y="39" class="h">02　점수 표현</text>
+<rect y="60" width="446" height="174" fill="#edf4f6" rx="13"/>
+<path d="M83 96H47Q28 96 28 114V143L17 155H83Q97 155 97 141V110Q97 96 83 96Z" fill="#fff" stroke="#9dbac5"/>
+<text x="62" y="133" text-anchor="middle" class="b">네 점</text>
+<path d="M116 126H166M157 118L166 126L157 134" stroke="#658195" fill="none" stroke-width="3"/>
+<rect x="184" y="96" width="231" height="59" rx="9" fill="#d1eee7"/>
+<text x="299" y="133" class="t" text-anchor="middle">4 · 점수 확인</text>
+<text x="222" y="200" class="s" text-anchor="middle">점수 표현을 확인해 숫자로 변환</text>
+<text x="0" y="269" class="b">숫자 4로 해석</text>
+</g>
+<path d="M24 292H936" stroke="#dce5e8"/>
+<text x="24" y="324" class="s">한국어 전사문을 parse_simple_sud 함수에 넣어 비교한 결과</text>
+</svg>
